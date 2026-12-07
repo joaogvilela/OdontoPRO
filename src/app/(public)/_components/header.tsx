@@ -19,9 +19,6 @@ export function Header() {
   const { data: session, status } = useSession();
   const [isOpen, setIsOpen] = useState(false);
 
-  console.log(session);
-  console.log(status);
-
   const navItems = [{ href: "#profissionais", label: "Profissionais" }];
 
   async function handleLogin() {
@@ -48,7 +45,7 @@ export function Header() {
       ) : session ? (
         <Link
           href="/dashboard"
-          className="flex items-center justify-center gap-2"
+          className="flex items-center justify-center gap-2 bg-zinc-900 text-white py-1 rounded-md px-4"
         >
           Acessar clinica
         </Link>
