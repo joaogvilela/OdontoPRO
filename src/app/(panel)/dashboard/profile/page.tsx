@@ -10,12 +10,11 @@ export default async function Profile() {
     redirect("/");
   }
 
-  const user = await getUserData({ userId: "" });
-  console.log("getUserData: ", user);
+  const user = await getUserData({ userId: session.user?.id });
 
   if (!user) {
     redirect("/");
   }
 
-  return <ProfileContent />;
+  return <ProfileContent user={user} />;
 }
