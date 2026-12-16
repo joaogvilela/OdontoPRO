@@ -35,25 +35,29 @@ import { ArrowRight } from "lucide-react";
 
 import imgTest from "../../../../../../public/foto1.png";
 import { cn } from "@/lib/utils";
-import { Prisma } from "@prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
 
-type UserWithSubscription = Prisma.UserGetPayLoad<{
+type UserWithSubscription = Prisma.UserGetPayload<{
   include: {
     subscription: true;
   };
 }>;
 
-interface PrfileContentProps {
+interface ProfileContentProps {
   user: UserWithSubscription;
 }
 
 export function ProfileContent({ user }: ProfileContentProps) {
-  console.log(user);
-
-  const [selectedHours, setSelectedHours] = useState<string[]>([]);
+  const [selectedHours, setSelectedHours] = useState<string[]>(user.time ?? []);
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
 
-  const form = useProfileForm();
+  const form = useProfileForm({
+    name: user.name,
+    address: user.address,
+    phone: user.phone,
+    status: user.status,
+    timeZone: user.timeZone,
+  });
 
   function generateTimeSlots(): string[] {
     const hours: string[] = [];
