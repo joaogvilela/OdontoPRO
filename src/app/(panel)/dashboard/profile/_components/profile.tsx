@@ -36,6 +36,7 @@ import { ArrowRight } from "lucide-react";
 import imgTest from "../../../../../../public/foto1.png";
 import { cn } from "@/lib/utils";
 import type { Prisma } from "@/generated/prisma/client";
+import { ProfileFormData } from "../../_components/profile-form";
 
 type UserWithSubscription = Prisma.UserGetPayload<{
   include: {
@@ -48,7 +49,9 @@ interface ProfileContentProps {
 }
 
 export function ProfileContent({ user }: ProfileContentProps) {
-  const [selectedHours, setSelectedHours] = useState<string[]>(user.time ?? []);
+  const [selectedHours, setSelectedHours] = useState<string[]>(
+    user.times ?? [],
+  );
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
 
   const form = useProfileForm({
@@ -95,11 +98,15 @@ export function ProfileContent({ user }: ProfileContentProps) {
       zone.startsWith("America/Boa_Vista"),
   );
 
+  async function onSubmit(values: ProfileFormData){
+    console.log("values: ", values)
+  }
+
   return (
     <div className="mx-auto">
       <Form {...form}>
-        <form>
-          <Card>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <Card> 
             <CardHeader>
               <CardTitle>Meu Perfil</CardTitle>
             </CardHeader>
@@ -107,7 +114,7 @@ export function ProfileContent({ user }: ProfileContentProps) {
               <div className="flex justify-center">
                 <div className="bg-gray-200 relative h-40 w-40 rounded-full overflow-hidden">
                   <Image
-                    src={imgTest}
+                    src={user.image ? user.image : imgTest}
                     alt="Foto da clinica"
                     fill
                     className="object-cover"
